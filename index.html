@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grahaa · Vastu floor-plan analysis</title>
+    <meta name="description" content="Upload your floor plan, choose where north is, and get a room-by-room Vastu report with simple remedies." />
+    <meta name="theme-color" content="#d8bf94" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <img class="brand" src="/logo.png" alt="Grahaa" width="160" height="45" />
+      <div class="top-right">
+        <p class="tag">Vastu floor-plan analysis</p>
+        <div id="session" class="session" hidden>
+          <span id="who"></span>
+          <button type="button" id="signout" class="link">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <h1>Understand your floor plan, room by room.</h1>
+        <p>Sign in with your email or phone number, upload your plan, tell us where north is, and get a clear Vastu report with simple remedies.</p>
+      </section>
+
+      <div id="banner" class="banner" role="alert" hidden></div>
+
+      <section class="card" id="auth-card" aria-labelledby="auth-title" hidden>
+        <h2 id="auth-title">Sign in to continue</h2>
+        <p class="hint">We send you a one-time code. There is no password to remember.</p>
+        <div class="tabs" role="tablist" aria-label="Sign-in method">
+          <button type="button" role="tab" id="tab-email" aria-selected="true" aria-controls="auth-form">Email</button>
+          <button type="button" role="tab" id="tab-phone" aria-selected="false" aria-controls="auth-form">Phone</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <label class="label" for="auth-id" id="auth-id-label">Your email address</label>
+          <input id="auth-id" class="input" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+          <button type="submit" id="auth-send" class="btn">Send code</button>
+        </form>
+        <form id="code-form" novalidate hidden>
+          <p id="code-sent" class="hint"></p>
+          <label class="label" for="auth-code">Enter the code</label>
+          <input id="auth-code" class="input code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*" required />
+          <button type="submit" id="code-verify" class="btn">Verify and continue</button>
+          <div class="row">
+            <button type="button" class="link" id="resend" disabled>Resend code</button>
+            <button type="button" class="link" id="back">Use a different email or number</button>
+          </div>
+        </form>
+        <p id="auth-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="form-card" aria-labelledby="form-title" hidden>
+        <h2 id="form-title">Analyse a floor plan</h2>
+        <form id="form" novalidate>
+          <div class="field">
+            <span class="label">1. Your floor plan</span>
+            <label class="drop" id="drop" for="file">
+              <strong>Choose an image or drop it here</strong>
+              <span>JPG, PNG or WebP. A clear plan with room names works best.</span>
+            </label>
+            <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+            <div id="preview" class="preview" hidden>
+              <img id="preview-img" alt="Your floor plan" />
+              <button type="button" id="change" class="link">Choose a different image</button>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">2. Where is north on your plan?</legend>
+            <p class="hint">Look for the compass or north arrow on the drawing and pick the direction it points to.</p>
+            <div class="compass" id="compass" role="radiogroup" aria-label="Direction of north on the plan"></div>
+            <p class="hint" id="north-hint" aria-live="polite"></p>
+          </fieldset>
+
+          <button type="submit" id="submit" class="btn" disabled>Analyse my plan</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="result" hidden aria-live="polite"></section>
+
+      <section class="card" id="history-card" hidden aria-labelledby="history-title">
+        <h2 id="history-title">Your recent reports</h2>
+        <ul id="history" class="history"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>© <span id="year"></span> Grahaa</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
